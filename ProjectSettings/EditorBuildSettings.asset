@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SpaceInvaders.unity
-    guid: a80413cfce6666646a0611730ed380be
+    path: Assets/Scenes/TimeAttack.unity
+    guid: d31abbf010e646345b0b1d54a0986e57
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02

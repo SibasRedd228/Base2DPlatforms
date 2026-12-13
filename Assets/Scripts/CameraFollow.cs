@@ -1,69 +1,54 @@
-using UnityEngine;
+using UnityEngine; // motor
 
-public class CameraFollow : MonoBehaviour
+public class CameraFollow : MonoBehaviour // sigue al jugador; LateUpdate va después del movimiento para que no tiemble
 {
-    [SerializeField] Transform target;
-    [SerializeField] float smoothTime = 0.18f;
-    [SerializeField] Vector2 lookOffset = new Vector2(0f, 1.05f);
-    [SerializeField] float lookAheadDistance = 2.6f;
-    [SerializeField] float lookAheadSharpness = 4f;
-    [SerializeField] Vector2 limitMin = new Vector2(-16f, -8f);
-    [SerializeField] Vector2 limitMax = new Vector2(40f, 8f);
+    [Tooltip("Arrastra aquí el transform del Player.")]
+    public Transform target; // el jugador
 
-    Camera _camera;
-    Rigidbody2D _targetBody;
-    Vector3 _velocity;
-    float _lookAhead;
+    [Tooltip("Separación respecto al jugador. Z negativa: la cámara mira la escena.")]
+    public Vector3 offset = new Vector3(0f, 1.5f, -10f); // un poco por encima, y detrás en Z
 
-    void Awake()
+    [Tooltip("Segundos aproximados para alcanzar al jugador. 0 = pegada.")]
+    public float smoothTime = 0.12f; // suavizado corto
+
+    Vector3 smoothVelocity; // la usa SmoothDamp; no hace falta tocarla
+
+    static readonly Color SkyColor = new Color(0.53f, 0.8f, 0.98f, 1f); // cielo azul plano, sin degradado
+
+    void Awake() // al cargar la cámara
     {
-        _camera = GetComponent<Camera>();
-    }
-
-    void Start()
-    {
-        if (target == null)
+        Camera cam = GetComponent<Camera>(); // la cámara de este objeto
+        if (cam != null) // es una cámara
         {
-            PlayerController player = FindFirstObjectByType<PlayerController>();
-            if (player != null)
-                target = player.transform;
+            cam.clearFlags = CameraClearFlags.SolidColor; // un solo color; el sprite del castillo hacía un degradado azul a gris
+            cam.backgroundColor = SkyColor; // azul claro
         }
 
-        if (target != null)
-            _targetBody = target.GetComponent<Rigidbody2D>();
+        GameObject paintedSky = GameObject.Find("Background"); // un fondo pintado, si alguien lo nombró así
+        if (paintedSky != null) // existe
+            paintedSky.SetActive(false); // se apaga para que no tape el color plano
     }
 
-    void LateUpdate()
+    void LateUpdate() // después de mover al jugador
     {
-        if (target == null || _camera == null)
+        if (target == null) // no hay a quién seguir
             return;
 
-        float wantedAhead = 0f;
-        if (_targetBody != null)
-            wantedAhead = Mathf.Clamp(_targetBody.linearVelocity.x * 0.28f, -lookAheadDistance, lookAheadDistance);
+        Vector3 goal = new Vector3( // punto al que quiere ir la cámara
+            target.position.x + offset.x, // misma X que el jugador, más el desplazamiento
+            target.position.y + offset.y, // un poco por encima
+            offset.z); // Z fija y negativa
 
-        float blend = 1f - Mathf.Exp(-lookAheadSharpness * Time.deltaTime);
-        _lookAhead = Mathf.Lerp(_lookAhead, wantedAhead, blend);
+        if (smoothTime <= 0f) // sin suavizado
+        {
+            transform.position = goal; // se pega al jugador
+            return;
+        }
 
-        Vector3 goal = target.position + (Vector3)lookOffset;
-        goal.x += _lookAhead;
-        goal.z = transform.position.z;
-
-        float halfHeight = _camera.orthographicSize;
-        float halfWidth = halfHeight * _camera.aspect;
-        goal.x = ClampAxis(goal.x, limitMin.x, limitMax.x, halfWidth);
-        goal.y = ClampAxis(goal.y, limitMin.y, limitMax.y, halfHeight);
-
-        transform.position = Vector3.SmoothDamp(transform.position, goal, ref _velocity, smoothTime);
-    }
-
-    static float ClampAxis(float value, float min, float max, float halfView)
-    {
-        float low = min + halfView;
-        float high = max - halfView;
-        if (low > high)
-            return (min + max) * 0.5f;
-
-        return Mathf.Clamp(value, low, high);
+        transform.position = Vector3.SmoothDamp( // se acerca sin saltos
+            transform.position, // desde donde está
+            goal, // hacia el objetivo
+            ref smoothVelocity, // velocidad interna del suavizado
+            smoothTime); // tiempo aproximado
     }
 }
