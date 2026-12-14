@@ -230,7 +230,7 @@ public class TimerManager : MonoBehaviour // resta tiempo cada frame; a 0 muestr
         if (timerText == null) // no hay texto
             return;
 
-        timerText.text = "Tiempo: " + Mathf.Max(0f, currentTime).ToString("0.0"); // un decimal: baja continuo, no de segundo en segundo
+        timerText.text = Mathf.Max(0f, currentTime).ToString("0.0"); // solo el número, sin la palabra Tiempo
     }
 
     void RefreshCoins() // actualiza el texto recogidos/total y, si existen, los dígitos

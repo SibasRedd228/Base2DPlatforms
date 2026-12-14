@@ -417,12 +417,23 @@ public static class TimeAttackLevelBuilder
             changed = true;
         }
 
+        GameObject timerObject = GameObject.Find("TimerText");
+        if (timerObject != null)
+        {
+            var label = timerObject.GetComponent<UnityEngine.UI.Text>();
+            if (label != null && label.text.IndexOf("Tiempo", System.StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                label.text = "150.0";
+                changed = true;
+            }
+        }
+
         if (!changed)
             return;
 
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
-        Debug.Log("Time Attack: cielo plano y enemigos listos.");
+        Debug.Log("Time Attack: escena actualizada.");
     }
 
     static void CreateEnemies()
@@ -574,7 +585,7 @@ public static class TimeAttackLevelBuilder
         if (font == null)
             font = Resources.GetBuiltinResource<Font>("Arial.ttf");
 
-        Text timer = CreateText(canvasObject.transform, "TimerText", "Tiempo: 60", 36, font, TextAnchor.MiddleCenter);
+        Text timer = CreateText(canvasObject.transform, "TimerText", "150.0", 36, font, TextAnchor.MiddleCenter);
         RectTransform timerRect = timer.rectTransform;
         timerRect.anchorMin = new Vector2(0.5f, 1f);
         timerRect.anchorMax = new Vector2(0.5f, 1f);
