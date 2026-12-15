@@ -1,43 +1,43 @@
 # Base2DPlatforms
 
-2D-платформер на Unity. Играть нужно сцену `Assets/Scenes/TimeAttack`: дойти до зелёного флага, пока не кончилось время.
+A Unity 2D platformer. Play the scene `Assets/Scenes/TimeAttack` and reach the green flag.
 
-## Как запустить
+## How to start
 
-1. Склонируйте репозиторий и откройте папку проекта в Unity **6000.3.10f1**.
-2. Откройте сцену `Assets/Scenes/TimeAttack`.
-3. Нажмите Play.
+1. Clone the repository and open the project folder in Unity **6000.3.10f1**.
+2. Open the scene `Assets/Scenes/TimeAttack`.
+3. Press Play.
 
-Если сцены нет, в меню Unity выберите **Curso → Crear nivel Time Attack**. Сцена стоит первой в Build Settings, поэтому кнопка перезапуска загружает её снова.
+If the scene is missing, choose **Curso → Crear nivel Time Attack** in the Unity menu. The scene is first in Build Settings, so the restart button loads it again.
 
-## Управление
+## Controls
 
-Прыжок срабатывает только стоя на земле. Персонаж поворачивается в сторону хода.
+A jump works only while the character is standing on the ground. The character turns to face the direction of movement.
 
-| Действие | Клавиатура | Геймпад |
-| --- | --- | --- |
-| Влево | `A` или стрелка влево | Левый стик влево |
-| Вправо | `D` или стрелка вправо | Левый стик вправо |
-| Прыжок | `Пробел`, `W` или стрелка вверх | Нижняя кнопка (`A` на Xbox, крестик на DualSense) |
+| Action | Keyboard |
+| --- | --- |
+| Move left | `A` or Left Arrow |
+| Move right | `D` or Right Arrow |
+| Jump | `Space`, `W`, or Up Arrow |
 
-## Что делать
+## What to do
 
-Сверху по центру идёт таймер. Старт — **150.0** секунд. Слева три сердца, справа счётчик монет.
+Three hearts are shown at the top left. The coin counter is at the top right.
 
-Дойдите до **зелёного флага** в конце уровня. Таймер остановится, и появится надпись **¡Nivel completado!**. Монеты для победы не обязательны: они дают время.
+Reach the **green flag** at the end of the level. The screen then shows **¡Nivel completado!**. Coins are optional.
 
-На уровне две развилки. Прыжок поднимает на верхнюю дорогу. Если не прыгать, персонаж падает на нижнюю. Дороги снова сходятся, дальше идёт общая площадка и финиш.
+The level has two forks. A jump takes the upper path. Staying on the ground drops you onto the lower path. The paths meet again, then a shared stretch leads to the finish.
 
-- **Красный флаг** — чекпоинт. Срабатывает один раз: **+15 секунд**, флаг становится жёлтым, и после удара или падения вы появляетесь у него.
-- **Монеты.** Бронза и серебро дают **+2** секунды, золото — **+3**. Всего **13** монет, счётчик справа сверху выглядит как `0/13`.
-- **Половинка сердца** лечит половину жизни. Если все три сердца уже полные, вместо лечения даётся **+5** секунд.
-- **Пружина** подбрасывает вверх, если наступить на неё сверху.
-- **Враги** ходят по площадкам или летают. Прыжок сверху убивает врага и подбрасывает вас. Удар сбоку снимает одно сердце.
-- **Шипы** снимают одно сердце.
-- **Падение** ниже уровня тоже снимает одно сердце и возвращает к последнему чекпоинту. Если флага ещё не было, возврат на старт.
+- **Red flag** — a checkpoint. It works once, turns yellow, and becomes the place you return to after a hit or a fall.
+- **Coins.** There are **13** coins. The counter at the top right reads `0/13`.
+- **Half heart** restores half a life.
+- **Spring** launches you upward when you land on it from above.
+- **Enemies** walk along platforms or fly. Jumping on one from above defeats it and bounces you up. A hit from the side removes one heart.
+- **Spikes** remove one heart.
+- **Falling** off the level removes one heart and sends you back to the last checkpoint. With no checkpoint yet, you return to the start.
 
-После потери сердца персонаж коротко мигает. Пока он мигает, следующий удар не проходит. Когда время прибавляется, число таймера на мгновение зеленеет.
+After you lose a heart, the character blinks for a short time. Hits do not land while the character is blinking.
 
-## Если проиграли
+## If you lose
 
-Время дошло до нуля — на экране **Se acabó el tiempo**. Сердец не осталось — **Sin vidas**. Кнопка **Reintentar** начинает уровень заново.
+When no hearts are left, the screen shows **Sin vidas**. The **Reintentar** button starts the level again.
